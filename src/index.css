@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Default Cyber theme colors - Optimized for premium Frosted Glass */
+  --bg-primary: #020617;
+  --bg-secondary: #070d1e;
+  --border-color: rgba(59, 130, 246, 0.2);
+  --border-glow: rgba(59, 130, 246, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --color-accent: #3b82f6; /* Frosted neon blue */
+  --color-accent-secondary: #6366f1; /* Deep indigo */
+  --color-glow: rgba(59, 130, 246, 0.45);
+  --color-glow-secondary: rgba(99, 102, 241, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.05); /* Exact bg-white/5 */
+  --glass-border: rgba(255, 255, 255, 0.1); /* Exact border-white/10 */
+}
+
+.theme-dark {
+  --bg-primary: #030712;
+  --bg-secondary: #0b0f19;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 255, 255, 0.02);
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --color-accent: #6366f1; /* Deep indigo */
+  --color-accent-secondary: #8b5cf6; /* Sleek violet */
+  --color-glow: rgba(99, 102, 241, 0.3);
+  --color-glow-secondary: rgba(139, 92, 246, 0.2);
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.06);
+}
+
+.theme-light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --border-glow: rgba(15, 23, 42, 0.02);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --color-accent: #3b82f6; /* Slate blue */
+  --color-accent-secondary: #1e293b;
+  --color-glow: rgba(59, 130, 246, 0.1);
+  --color-glow-secondary: rgba(30, 41, 59, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(15, 23, 42, 0.08);
+}
+
+/* Base resets with animation */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom background vectors representing interactive deep space */
+.cosmic-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.007) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.007) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+.theme-light .cosmic-grid {
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.009) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.009) 1px, transparent 1px);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Cyber glowing effects */
+.cyber-glow {
+  box-shadow: 0 0 20px var(--border-glow);
+  border-color: var(--border-color);
+}
+
+.text-glow {
+  text-shadow: 0 0 8px var(--color-glow);
+}
+
+.text-glow-secondary {
+  text-shadow: 0 0 8px var(--color-glow-secondary);
+}
+
+/* Custom scrollbar for sleek terminal display */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 11, 16, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Smooth motion physics fallback */
+html {
+  scroll-behavior: smooth;
+}
